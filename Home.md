@@ -1,36 +1,66 @@
 # Frontend-Killer
 
-*(formerly known as Web GameList Oper)*
+> **Version**: v1.1-RC1 · A professional emulator game metadata management platform
 
-Welcome to the Frontend-Killer Wiki! This is a web application for managing game lists with support for multiple frontend templates.
+Frontend-Killer is a web-based retro game metadata management tool that transforms ROM file collections into game list data ready for use by frontend launchers like Pegasus, ES-DE, RetroBat, and more.
 
-## Features
+![Frontend-Killer](image.png)
 
-- 🎮 **Game List Management** - Create, edit, and manage game entries
-- 📥 **Import** - Import game data from various frontend templates (Pegasus, RetroBat, etc.)
-- 📤 **Export** - Export game data to multiple frontend formats
-- 🌐 **Internationalization** - Support for Chinese, English, and Japanese
-- 🖼️ **Media Management** - Manage game images, videos, and manuals
+---
 
-## Quick Links
+## Key Features
 
-- [Installation](Installation) - How to install and run the application
-- [Quick Start](Quick-Start) - Get started in minutes
-- [How to Use](How-to-Use) - Complete usage guide (Chinese)
-- [How to Use (EN)](How-to-Use-EN) - Complete usage guide (English)
-- [Features](Features) - Detailed feature documentation
-- [Configuration](Configuration) - Configuration options
-- [Troubleshooting](Troubleshooting) - Common issues and solutions
+- 🕹️ **Multi-format Support** — Import/export for Pegasus, ES-DE, RetroBat, EmuELEC, Lakka, Skraper
+- 📡 **Online Scraping** — Integrated ScreenScraper API with 50 media types and CRC32 matching
+- 📁 **Batch Processing** — Batch import/export of game data and media files
+- 🔄 **Platform Merging** — Merge multiple sub-platforms into unified management
+- 🌐 **Multi-language Interface** — Chinese, English, and Japanese
+- 🎨 **Media Management** — Auto-manage covers, screenshots, videos, bezels, and more
+- ⚙️ **Flexible Configuration** — Custom rule templates for different frontend formats
+- 💾 **Built-in Database** — H2 embedded database for easy data management
 
-## Getting Started
+---
 
-1. **Install** - Follow the [Installation](Installation) guide
-2. **Run** - Start the application using Docker or JAR file
-3. **Access** - Open http://localhost:8081 in your browser
-4. **Import/Export** - Begin managing your game library
+## Quick Navigation
 
-## Project Links
+| | | |
+|---|---|---|
+| 🚀 [Quick Start](Quick-Start) | 📥 [Data Import](Data-Import) | 📤 [Data Export](Export) |
+| 🎮 [Game List](Game-List) | ✏️ [Game Edit](Game-Edit) | 🔀 [Platform Merge](Platform-Merge) |
+| 🔍 [Scraper System](Scraper) | 🖼️ [Media Download](Media-Download) | ⚙️ [System Settings](System-Settings) |
+| 📋 [Platform Management](Platform-Management) | 📊 [Task Management](Task-Management) | ❓ [FAQ](FAQ) |
 
-- **GitHub**: [fansmall2008/Frontend-Killer](https://github.com/fansmall2008/Frontend-Killer)
-- **Docker Hub**: [fansmall/webgamelistoper](https://hub.docker.com/r/fansmall/webgamelistoper)
-- **Changelog**: [CHANGELOG.md](https://github.com/fansmall2008/Frontend-Killer/blob/main/CHANGELOG.md)
+---
+
+## Advanced Documentation
+
+| Topic | Description |
+|-------|-------------|
+| [Import Templates](Import-Templates) | Complete import template configuration reference (v2 & v3) |
+| [Export Functionality](Export-Functionality) | Export rules, media mapping, and output configuration |
+| [V3 Template System](V3-Templates) | Unified v3 template format with expression engine |
+| [Media Mapping](Media-Mapping) | Media file path mapping between templates and database |
+| [ScreenScraper Media Mapping](ScreenScraper-Media-Mapping) | ScreenScraper nomcourt to database field reference |
+
+---
+
+## Supported Frontend Formats
+
+| Frontend | Import | Export |
+|----------|--------|--------|
+| Pegasus | `pegasus.json` / `pegasus-v3.json` | `pegasus.json` / `pegasus-v3.json` |
+| ES-DE | `esde.json` / `esde-v3.json` | `esde.json` / `esde-v3.json` |
+| RetroBat | `retrobat.json` / `retrobat-v3.json` | `retrobat.json` / `retrobat-v3.json` |
+| EmuELEC | `emuelec.json` / `emuelec-v3.json` | `emuelec.json` |
+| Lakka | `lakka.json` | `lakka.json` |
+| Skraper (ES) | `skraper-es.json` / `skraper-es-v3.json` | — |
+
+---
+
+## Tech Stack
+
+- **Backend**: Spring Boot 3.2.x + Java 17
+- **Database**: H2 Embedded
+- **Frontend**: Pure HTML + CSS + JavaScript
+- **Scraping**: ScreenScraper API v2
+- **Deployment**: Executable JAR / Docker / Windows EXE

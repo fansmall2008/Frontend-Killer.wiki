@@ -1,89 +1,117 @@
-# Quick Start Guide
+# Quick Start
 
-Get started with Frontend-Killer in just a few minutes!
+> Minimum steps from zero to export â€?ideal for first-time users.
 
-## Step 1: Start the Application
+---
 
-### Using Docker (Recommended)
+## Prerequisites
 
-First, create necessary directories:
-```bash
-mkdir -p ./data ./output ./logs ./backup
-```
+1. **Java 17+** installed (or Docker environment)
+2. **ROM files** ready (any directory structure)
+3. (Recommended) A [ScreenScraper](https://www.screenscraper.fr/) account for higher API quotas
 
-Then run the container:
-```bash
-docker run -d \
-  --name webgamelistoper \
-  -p 8081:8080 \
-  -v /path/to/output:/data/output \
-  -v /path/to/roms:/data/roms \
-  -v ./logs:/app/logs \
-  -v ./data:/data \
-  -v ./backup:/data/backup \
-  -e SPRING_PROFILES_ACTIVE=default \
-  -e SERVER_TOMCAT_BASEDIR=/data \
-  -e SPRING_RESOURCES_STATIC_LOCATIONS=classpath:/static/,file:/data,file:/data/roms,file:/data/output,file:/data/input \
-  -e JAVA_OPTS="-Xmx2g -Xms512m -XX:+UseG1GC" \
-  --restart unless-stopped \
-  fansmall/webgamelistoper:1.1-RC1
-```
+---
 
-**Note:** Replace `/path/to/output` and `/path/to/roms` with your actual paths.
+## Step 1: Launch the Application
 
-### Using JAR File
+### JAR
 
 ```bash
 java -jar webGamelistOper-1.1-RC1.jar
 ```
 
-## Step 2: Access the Application
+### Docker
 
-Open your browser and navigate to:
+```bash
+docker compose up -d
 ```
-http://localhost:8081
+
+After startup, open **http://localhost:8080** in your browser. Seeing 5 feature cards on the home page means the app is running.
+
+---
+
+## Step 2: Configure ScreenScraper (Optional but Recommended)
+
+1. Click the **"System Settings & Data"** card on the home page â†?**"System Settings"**
+2. Enter your ScreenScraper **username** and **password**
+3. Click **"Save Settings"**
+4. Click **"Test Connection"** to verify
+5. Click **"Get System List"** to initialize scraper system data
+
+> ðŸ’¡ You can skip this step, but the app will run in guest mode with a daily limit of ~200 requests.
+
+---
+
+## Step 3: Import ROM Data
+
+1. Click the **"Import"** card on the home page
+2. **Scan Path**: Enter or browse to your ROM directory
+3. **Scan Depth**: Choose "All" or specify levels
+4. **Select System** (optional): Pick the matching scraper system to auto-associate file extensions
+5. **Import Template**: Choose a template matching your ROM directory structure
+6. Check **"Match unrecorded media files"** (recommended)
+7. Click **"Start Scan & Import"**
+
+> After import completes, the page shows import result statistics.
+
+---
+
+## Step 4: Create a Platform & Scrape
+
+1. Go back to the home page â†?click the **"Data Processing"** card (Platform Management)
+2. Click **"Add Platform"**, fill in the platform name, path, and other basics
+3. Find the new platform in the list, click **"Edit"**
+4. In the edit dialog, **select a scraper system** (matching your game console)
+5. After saving, click the **"Scrape"** button on the platform row
+6. Confirm settings in the scrape dialog, click **"Start Scrape"**
+
+> Scraping runs in the background. Check progress on the **"Task Management"** page.
+
+---
+
+## Step 5: Edit Games (Optional)
+
+1. In Platform Management, click a platform name to enter the **Game List**
+2. Click any game row to enter the **Game Edit** page
+3. Modify name, description, translations, etc.
+4. Click **"Search Game"** to look up supplementary data from ScreenScraper
+5. Click **"Save Changes"** when done
+
+---
+
+## Step 6: Export Data
+
+1. Go back to the home page â†?click the **"Export"** card
+2. **Select Platform**: Choose the platform to export
+3. **Select Frontend**: Choose the target frontend format (e.g., Pegasus, ES-DE)
+4. **Export Scope**: Check what you need (game files / media files / data files)
+5. **Export Path**: Specify the output directory
+6. Click **"Export"**
+
+> After export, check the output directory for the generated gamelist.xml and media files.
+
+---
+
+## Minimum Flow Cheat Sheet
+
+```
+Launch JAR â†?Configure SS Account â†?Import ROMs â†?Add Platform â†?Scrape â†?(Edit) â†?Export
 ```
 
-## Step 3: Import Game Data
+| Step | Page | Key Button |
+|------|------|------------|
+| Launch | â€?| `java -jar` |
+| Configure | System Settings | Save Settings / Test Connection / Get System List |
+| Import | Data Import | Start Scan & Import |
+| Create Platform | Platform Mgmt | Add Platform â†?Edit â†?Select Scraper System |
+| Scrape | Platform Mgmt | Scrape button |
+| Edit | Game Edit | Save Changes / Search Game |
+| Export | Data Export | Export |
 
-1. Click **Data Import** from the navigation menu
-2. Select the import template (Pegasus, RetroBat, etc.)
-3. Choose your game list XML file
-4. Click **Start Import**
-
-## Step 4: Manage Games
-
-Once imported, you can:
-
-- **View Games**: Browse your game library
-- **Edit Games**: Click the edit button to modify game details
-- **Add Games**: Click the "+ New Game" button
-- **Delete Games**: Select games and click delete
-
-## Step 5: Export Game Data
-
-1. Click **Export** from the navigation menu
-2. Select the export format (Pegasus, RetroBat, etc.)
-3. Choose the platforms/games to export
-4. Click **Start Export**
-5. Find exported files in the `output` directory
-
-## Step 6: Translate Games (Optional)
-
-1. Select games from the game list
-2. Click **Batch Translate**
-3. Choose target language
-4. Click **Translate**
-
-## Quick Tips
-
-- **Language Switch**: Use the dropdown in the top-right corner to switch languages
-- **Search**: Use the search bar to quickly find games
-- **Filters**: Use filters to narrow down your game list
-- **Media Files**: Click "View Media Files" to see game images/videos
+---
 
 ## Next Steps
 
-- [Features](Features) - Learn about all features
-- [Configuration](Configuration) - Customize settings
-- [Troubleshooting](Troubleshooting) - Fix common issues
+- Learn detailed features of each page â†?[Home Page](Home-Page.md)
+- Understand the full data processing pipeline â†?[Overview](Overview)
+- Running into issues? â†?[FAQ](FAQ.md)

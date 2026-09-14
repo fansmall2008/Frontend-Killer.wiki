@@ -5,32 +5,41 @@
 **Getting Started**
 
 - [Home](Home)
-- [Installation](Installation)
+- [Overview](Overview)
 - [Quick Start](Quick-Start)
 
 ---
 
-**Documentation**
+**User Guide**
 
-- [How to Use](How-to-Use)
-- [Features](Features)
-- [Configuration](Configuration)
-- [Import Templates](Import)
-- [Export Rules](Export)
-- [Translation Config](Translation)
-- [API Reference](API)
+- [Home Page](Home-Page)
+- [Data Import](Data-Import)
+- [Platform Management](Platform-Management)
+- [Game List](Game-List)
+- [Game Edit](Game-Edit)
+- [Platform Merge](Platform-Merge)
+- [Data Export](Export)
+- [Scraper System](Scraper)
+- [Media Download](Media-Download)
+- [System Settings](System-Settings)
+- [Task Management](Task-Management)
+- [Log Viewer](Log-Viewer)
+- [Temp Subset](Temp-Subset)
+- [FAQ](FAQ)
 
 ---
 
-**Support**
+**Advanced Topics**
 
-- [Troubleshooting](Troubleshooting)
-- [Contributing](Contributing)
+- [Import Templates](Import-Templates)
+- [Export Functionality](Export-Functionality)
+- [V3 Template System](V3-Templates)
+- [Media Mapping](Media-Mapping)
+- [ScreenScraper Media Mapping](ScreenScraper-Media-Mapping)
 
 ---
 
 **Links**
 
 - [GitHub Repository](https://github.com/fansmall2008/Frontend-Killer)
-- [Docker Hub](https://hub.docker.com/r/fansmall/webgamelistoper)
 - [Changelog](https://github.com/fansmall2008/Frontend-Killer/blob/main/CHANGELOG.md)
