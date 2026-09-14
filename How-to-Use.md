@@ -1,190 +1,193 @@
-# User Guide: Data Processing Pipeline
+# 使用指南：数据处理流水线
 
-This guide introduces the complete workflow from data acquisition to export, based on a **data pipeline** approach.
-
----
-
-## 📥 Stage 1: Data Acquisition
-
-### 1.1 Three Ways to Import Games
-
-The software supports three methods to import games. Choose the most suitable one based on your situation.
-
-#### Method 1: Traditional Scan
-
-**Supported Formats**: Pegasus, gamelist.xml
-
-**Media File Matching**: Uses hardcoded rules
-
-**Features**: Slower speed, fixed rules
+本指南以**数据流水线**为核心，介绍如何从获取数据到导出的完整流程。
 
 ---
 
-#### Method 2: JSON Template Scan (Recommended)
+## 📥 阶段一：获取数据
 
-**Supported Formats**: Custom templates for multiple platforms
+### 1.1 导入游戏的三种方式
 
-**Media File Matching**: Uses template-defined rules, flexible and configurable
+本软件支持三种导入游戏的方式，您可以根据实际情况选择最适合的方式。
 
-**Features**:
-- Highly flexible
-- Templates can be custom-written
-- Supports complex matching rules
+#### 方式一：传统方式扫描
 
-> 📎 [Template Guide](Template-Guide)
+**支持格式**：Pegasus、gamelist.xml
 
----
+**媒体文件匹配**：采用写死的规则进行匹配
 
-#### Method 3: Import without Data File
-
-**Use Case**: Game collections without data files (gamelist.xml)
-
-**Media Files**: Media files can be matched via template rules
-
-**Limitations**: Only basic information like game names can be imported due to missing data files.
+**特点**：速度较慢，规则固定
 
 ---
 
-**Note**: You don't need to create a platform before importing. The import action will automatically create the platform.
+#### 方式二：通过 JSON 模板扫描（推荐）
+
+**支持格式**：支持多种平台的自定义模板
+
+**媒体文件匹配**：采用模板规定的匹配方式，灵活可配置
+
+**特点**：
+- 较为灵活
+- 模板可自定义编写
+- 支持复杂的匹配规则
+
+> 📎 [导入模板说明文件链接](Template-Guide)
 
 ---
 
-## 🔧 Stage 2: Data Processing
+#### 方式三：无数据文件导入
 
-### 2.1 Edit Game Information
+**适用场景**：没有数据文件的游戏集合
 
-#### Platform Editing
+**媒体文件**：可通过模板规则匹配媒体文件
 
-**Recommended Action**: After importing a platform, first click the platform name to modify its information.
-
-**Platform Operations**:
-
-| Action | Description |
-|--------|-------------|
-| View | View platform details and game list |
-| Edit | Modify platform name, path, etc. |
-| Delete | Delete platform and all its games (use with caution) |
-| Translate | Translate **all game information within the platform** (not platform itself) |
-| Split | Split platform into new platforms or game subsets |
+**缺点**：因为没有数据文件，只能导入游戏名等基本信息
 
 ---
 
-#### Split Function Details
+注意导入游戏集合时无需创建游戏平台，导入动作会自动创建游戏平台。
 
-**Purpose**: Separate games from current platform based on conditions
+## 🔧 阶段二：数据加工
 
-**Split Options**:
-1. **Split to New Platform**: Create an independent new platform
-2. **Split to Game Subset**: Create a temporary game subset
+### 2.1 编辑游戏信息
 
-> ⚠️ **Note**: The split operation **does not delete games from the original platform**, it only copies the games to be split.
+#### 平台编辑
 
-**Game Subset Features**:
-- Edit game data freely within the subset
-- Sync edited data back to the original platform when done
-- Ideal for testing and processing without affecting original data
+**建议操作**：导入平台后，首先点击平台名称更改平台信息。
 
----
+**平台操作功能**：
 
-#### Translation Function
-
-**Description**: Translates all game information (names, descriptions, etc.) within a platform
-
-**Notes**:
-- Translation scope: All game data within the platform
-- Translation API settings must be configured first
-- See [Translation API Settings](Translation-API-Settings) for detailed configuration
-
-### 2.2 Media Files (Feature Not Yet Developed)
-
-### 2.3 Data Cleaning
-
-**Remove Invalid Data**:
-1. Filter invalid games (e.g., missing files)
-2. Select and delete
-
-**Data Standardization**:
-- Use search function to find duplicate games
-- Standardize game naming conventions
--补充缺失信息
-
-### 2.4 Translate Game Information
-
-**Batch Translation**:
-1. Select games to translate
-2. Click "Batch Translate"
-3. Select target language
-4. Click "Start Translation"
+| 功能 | 说明 |
+|------|------|
+| 查看 | 查看平台详情和游戏列表 |
+| 编辑 | 修改平台名称、路径等信息 |
+| 删除 | 删除平台及其所有游戏（谨慎操作） |
+| 翻译 | 翻译**整个平台的游戏信息**（非平台自身信息） |
+| 分离 | 将平台按规则分离为新平台或游戏子集 |
 
 ---
 
-## 📤 Stage 3: Data Export
+#### 分离功能详解
 
-### 3.1 Select Export Template
+**作用**：将当前平台的游戏按条件分离出来
 
-Choose the appropriate template based on your target device:
+**分离方式**：
+1. **分离为新平台**：创建独立的新平台
+2. **分离为游戏子集**：创建临时的游戏子集
 
-| Template | Target Device | Description |
-|----------|--------------|-------------|
-| ES-DE | PC/Linux | Most features, supports multiple media types |
-| Pegasus | Multi-platform | Lightweight, cross-platform |
-| RetroBat | Windows | Integrated with RetroArch |
-| Lakka | Embedded | Compact gaming system |
-| EmuELEC | Embedded | Multi-emulator support |
+> ⚠️ **注意**：分离操作**不会删除原平台游戏**，仅复制一份要分离的游戏。
 
-### 3.2 Configure Export Options
-
-1. Click "Export" in the left menu
-2. **Select Platforms**: Check platforms to export (multiple selection supported)
-3. **Select Template**: Choose target frontend from dropdown menu
-4. **Set Output Path**: Specify export directory
-5. **Select Export Content**:
-   - ✅ Game list file (gamelist.xml)
-   - ✅ Media files (covers, screenshots, videos)
-   - ⬜ ROM files (if needed)
-6. **Advanced Settings**:
-   - Thread count (affects export speed)
-   - Media type filter (export only selected types)
-
-### 3.3 Execute Export
-
-1. Click "Start Export"
-2. Monitor export progress
-3. After completion:
-   - Verify file integrity
-   - Check export logs
+**游戏子集功能**：
+- 可在子集中任意编辑游戏数据
+- 编辑完成后，可将数据同步回原平台
+- 适合在不影响原数据的情况下进行测试和加工
 
 ---
 
-## ⚙️ Stage 4: Software Settings
+#### 翻译功能
 
-### 4.1 Data Backup
+**说明**：用于翻译平台内所有游戏的信息（如名称、描述等）
 
-1. Go to "System Settings" → "Data Backup"
-2. **Backup**: Backup current game data
-3. **Restore**: Restore from backup
-4. **Initialize**: Initialize database
+**注意事项**：
+- 翻译范围：平台内的所有游戏数据
+- 需要先配置翻译 API 设置
+- 具体配置方法请参见 [翻译 API 设置](Translation-API-Settings)
 
-### 4.2 Language Settings
+### 2.2 补充媒体文件（功能未开发）
 
-1. Use the dropdown menu
-2. Select target language (中文/English)
-3. Page will refresh automatically
+
+
+### 2.3 数据清洗
+
+**删除无效数据**：
+1. 筛选出无效游戏（如文件不存在）
+2. 勾选并删除
+
+**数据规范化**：
+- 使用搜索功能查找重复游戏
+- 统一游戏命名格式
+- 补充缺失信息
+
+### 2.4 翻译游戏信息
+
+**批量翻译**：
+1. 勾选需要翻译的游戏
+2. 点击「批量翻译」
+3. 选择目标语言
+4. 点击「开始翻译」
 
 ---
 
-## 🔄 Complete Pipeline Example
+## 📤 阶段三：数据导出
+
+### 3.1 选择导出模板
+
+根据目标设备选择合适的模板：
+
+| 模板 | 适用设备 | 说明 |
+|------|---------|------|
+| ES-DE | PC/Linux | 功能最全，支持多种媒体 |
+| Pegasus | 多平台 | 轻量级跨平台 |
+| RetroBat | Windows | 集成 RetroArch |
+| Lakka | 嵌入式 | 精简游戏机系统 |
+| EmuELEC | 嵌入式 | 多模拟器支持 |
+
+### 3.2 配置导出选项
+
+1. 点击左侧菜单「导出」
+2. **选择平台**：勾选要导出的平台（可多选）
+3. **选择模板**：从下拉菜单选择目标前端
+4. **设置输出路径**：指定导出目录
+5. **选择导出内容**：
+   - ✅ 游戏列表文件（gamelist.xml）
+   - ✅ 媒体文件（封面、截图、视频）
+   - ⬜ ROM 文件（如需）
+6. **高级设置**：
+   - 线程数（影响导出速度）
+   - 媒体类型过滤（只导出需要的类型）
+
+### 3.3 执行导出
+
+1. 点击「开始导出」
+2. 查看导出进度
+3. 导出完成后：
+   - 确认文件完整性
+   - 检查导出日志
+
+
+---
+
+## ⚙️ 阶段四：软件设置
+
+
+### 4.1 数据备份
+
+1. 进入「系统设置」→「数据备份」
+2. **备份**：备份现有游戏数据
+3. **恢复**：恢复备份的游戏数据
+4. **初始化**：初始化数据库
+
+
+### 4.2 语言设置
+
+1. 使用下拉菜单
+2. 选择目标语言（中文/English）
+3. 页面会自动刷新
+
+---
+
+## 🔄 完整流水线示例
 
 ```
-Data Acquisition → Data Processing → Data Export → Deployment
-     ↓               ↓               ↓
-  Scan Games    Edit Info     Select Template
-  Import List   Add Covers    Set Path
-  Manual Add    Batch Translate  Execute Export
+获取数据 → 数据加工 → 数据导出 → 部署
+     ↓           ↓           ↓
+ 扫描游戏    编辑信息    选择模板
+ 导入列表    添加封面    设置路径
+ 手动添加    批量翻译    执行导出
 ```
 
-## 📚 Related Documentation
+## 📚 相关文档
 
-- [Installation Guide](Installation) - Detailed installation instructions
-- [Configuration Guide](Configuration) - Advanced configuration options
-- [Troubleshooting](Troubleshooting) - Solutions to common issues
+- [安装指南](Installation) - 详细安装说明
+- [配置说明](Configuration) - 高级配置选项
+- [故障排除](Troubleshooting) - 解决常见问题
