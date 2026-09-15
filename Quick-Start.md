@@ -1,6 +1,6 @@
 # Quick Start
 
-> Minimum steps from zero to export â€?ideal for first-time users.
+> Minimum steps from zero to export ï¿½?ideal for first-time users.
 
 ---
 
@@ -22,9 +22,30 @@ java -jar webGamelistOper-1.1-RC1.jar
 
 ### Docker
 
+From the repository (builds locally):
+
 ```bash
 docker compose up -d
 ```
+
+Or run the published image directly:
+
+```bash
+docker run -d \
+  --name frontend-killer \
+  -p 8080:8080 \
+  -v ./data:/data \
+  -v ./roms:/data/roms \
+  -e SPRING_PROFILES_ACTIVE=default \
+  -e SERVER_TOMCAT_BASEDIR=/data \
+  -e SPRING_RESOURCES_STATIC_LOCATIONS=classpath:/static/,file:/data,file:/data/roms,file:/data/output,file:/data/input \
+  -e JAVA_OPTS="-Xmx2g -Xms512m -XX:+UseG1GC" \
+  -e PUID=0 -e PGID=0 -e TZ=Asia/Shanghai \
+  --restart unless-stopped \
+  fansmall/frontendkiller:latest
+```
+
+> **unRAID**: install from Community Applications (template `unraid/frontend-killer.xml`), or Add Container with `fansmall/frontendkiller:latest` and set `PUID=99` / `PGID=100`.
 
 After startup, open **http://localhost:8080** in your browser. Seeing 5 feature cards on the home page means the app is running.
 
@@ -32,7 +53,7 @@ After startup, open **http://localhost:8080** in your browser. Seeing 5 feature 
 
 ## Step 2: Configure ScreenScraper (Optional but Recommended)
 
-1. Click the **"System Settings & Data"** card on the home page â†?**"System Settings"**
+1. Click the **"System Settings & Data"** card on the home page ï¿½?**"System Settings"**
 2. Enter your ScreenScraper **username** and **password**
 3. Click **"Save Settings"**
 4. Click **"Test Connection"** to verify
@@ -58,7 +79,7 @@ After startup, open **http://localhost:8080** in your browser. Seeing 5 feature 
 
 ## Step 4: Create a Platform & Scrape
 
-1. Go back to the home page â†?click the **"Data Processing"** card (Platform Management)
+1. Go back to the home page ï¿½?click the **"Data Processing"** card (Platform Management)
 2. Click **"Add Platform"**, fill in the platform name, path, and other basics
 3. Find the new platform in the list, click **"Edit"**
 4. In the edit dialog, **select a scraper system** (matching your game console)
@@ -81,7 +102,7 @@ After startup, open **http://localhost:8080** in your browser. Seeing 5 feature 
 
 ## Step 6: Export Data
 
-1. Go back to the home page â†?click the **"Export"** card
+1. Go back to the home page ï¿½?click the **"Export"** card
 2. **Select Platform**: Choose the platform to export
 3. **Select Frontend**: Choose the target frontend format (e.g., Pegasus, ES-DE)
 4. **Export Scope**: Check what you need (game files / media files / data files)
@@ -95,15 +116,15 @@ After startup, open **http://localhost:8080** in your browser. Seeing 5 feature 
 ## Minimum Flow Cheat Sheet
 
 ```
-Launch JAR â†?Configure SS Account â†?Import ROMs â†?Add Platform â†?Scrape â†?(Edit) â†?Export
+Launch JAR ï¿½?Configure SS Account ï¿½?Import ROMs ï¿½?Add Platform ï¿½?Scrape ï¿½?(Edit) ï¿½?Export
 ```
 
 | Step | Page | Key Button |
 |------|------|------------|
-| Launch | â€?| `java -jar` |
+| Launch | ï¿½?| `java -jar` |
 | Configure | System Settings | Save Settings / Test Connection / Get System List |
 | Import | Data Import | Start Scan & Import |
-| Create Platform | Platform Mgmt | Add Platform â†?Edit â†?Select Scraper System |
+| Create Platform | Platform Mgmt | Add Platform ï¿½?Edit ï¿½?Select Scraper System |
 | Scrape | Platform Mgmt | Scrape button |
 | Edit | Game Edit | Save Changes / Search Game |
 | Export | Data Export | Export |
@@ -112,6 +133,6 @@ Launch JAR â†?Configure SS Account â†?Import ROMs â†?Add Platform â†?Scrape â†?(
 
 ## Next Steps
 
-- Learn detailed features of each page â†?[Home Page](Home-Page.md)
-- Understand the full data processing pipeline â†?[Overview](Overview)
-- Running into issues? â†?[FAQ](FAQ.md)
+- Learn detailed features of each page ï¿½?[Home Page](Home-Page.md)
+- Understand the full data processing pipeline ï¿½?[Overview](Overview)
+- Running into issues? ï¿½?[FAQ](FAQ.md)

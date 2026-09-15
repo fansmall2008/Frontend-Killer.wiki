@@ -1,3 +1,5 @@
+<p align="center"><img src="icon.png" alt="Frontend-Killer" width="140"></p>
+
 # Frontend-Killer
 
 > **Version**: v1.1-RC1 · A professional emulator game metadata management platform
@@ -63,4 +65,4 @@ Frontend-Killer is a web-based retro game metadata management tool that transfor
 - **Database**: H2 Embedded
 - **Frontend**: Pure HTML + CSS + JavaScript
 - **Scraping**: ScreenScraper API v2
-- **Deployment**: Executable JAR / Docker / Windows EXE
+- **Deployment**: Executable JAR / Docker / Windows EXE / unRAID (Community Applications)

@@ -11,14 +11,14 @@ Frontend-Killer (webGamelistOper) is a web-based retro game metadata management 
 ```mermaid
 flowchart LR
     A["🎮 ROM Files"] --> B["📥 Data Import"]
-    B --> C["🗄�?H2 Database"]
+    B --> C["🗄�?H2 Database"]
     C --> D["🔍 Scraping / Search"]
     D --> E["📝 Metadata Editing"]
     E --> F["🔀 Platform Merge"]
     F --> G["📤 Data Export"]
     G --> H["📋 Frontend Format Files"]
 
-    D -->|"Automatic"| I["🖼�?Media Download"]
+    D -->|"Automatic"| I["🖼�?Media Download"]
     I --> H
 
     style A fill:#333,stroke:#00ffff,color:#fff
@@ -30,7 +30,7 @@ flowchart LR
 
 | Step | Description | Page |
 |------|-------------|------|
-| 1. ROM Files | Your retro game ROM file directory | �?|
+| 1. ROM Files | Your retro game ROM file directory | �?|
 | 2. Data Import | Scan ROM directories and generate game records using import templates | [Data Import](Data-Import) |
 | 3. H2 Database | All game data stored in embedded H2 database | [System Settings](System-Settings) |
 | 4. Scraping/Search | Fetch game metadata and media via ScreenScraper API | [Scraper System](Scraper.md) |
@@ -56,8 +56,8 @@ flowchart TD
         S1["Configure ScreenScraper Account"] --> S2["Initialize Scraper Systems"]
         S2 --> S3["Assign Scraper System to Platform"]
         S3 --> S4["Execute Game Info Scraping"]
-        S4 --> S5["Fetch Metadata\n(Developer/Publisher/Genre/Rating/Description�?"]
-        S4 --> S6["Create Media Download Tasks\n(Screenshots/Covers/Videos�?"]
+        S4 --> S5["Fetch Metadata\n(Developer/Publisher/Genre/Rating/Description�?"]
+        S4 --> S6["Create Media Download Tasks\n(Screenshots/Covers/Videos�?"]
     end
 
     subgraph EDIT["📝 Data Editing Phase"]
@@ -111,7 +111,7 @@ graph TD
     SS --> SSL["🔍 Scraper Systems\nscraper-system-list.html"]
     SSL --> SSE["📝 Scraper Edit\nscraper-system-edit.html"]
 
-    SS --> MD["🖼�?Media Download\nmedia-download.html"]
+    SS --> MD["🖼�?Media Download\nmedia-download.html"]
     SS --> TM["📊 Task Management\ntask-management.html"]
     SS --> LV["📃 Log Viewer\nlog-viewer.html"]
 
@@ -146,7 +146,7 @@ graph TD
 
 | No. | Document | Description |
 |-----|----------|-------------|
-| 00 | [Overview](Overview) | This page �?flowcharts and page index |
+| 00 | [Overview](Overview) | This page �?flowcharts and page index |
 | 01 | [Quick Start](Quick-Start.md) | Minimum steps from zero to export |
 | 02 | [Home Page](Home-Page.md) | Home page feature cards and navigation |
 | 03 | [Data Import](Data-Import) | ROM scanning and import configuration |
@@ -174,8 +174,8 @@ graph TD
 | RetroBat | `retrobat.json` / `retrobat-v3.json` | `retrobat.json` / `retrobat-v3.json` |
 | EmuELEC | `emuelec.json` / `emuelec-v3.json` | `emuelec.json` |
 | Lakka | `lakka.json` | `lakka.json` |
-| Skraper (ES) | `skraper-es.json` / `skraper-es-v3.json` | �?|
-| WebGamelistOper | `webgamelistoper.json` / `webgamelistoper-v3.json` | �?|
+| Skraper (ES) | `skraper-es.json` / `skraper-es-v3.json` | �?|
+| WebGamelistOper | `webgamelistoper.json` / `webgamelistoper-v3.json` | �?|
 
 ---
 
@@ -185,4 +185,4 @@ graph TD
 - **Database**: H2 Embedded (single file `data/database/database.db`)
 - **Frontend**: Pure HTML + CSS + JavaScript (no framework dependencies)
 - **Scraping**: ScreenScraper API (CRC32 matching)
-- **Deployment**: Executable JAR / Docker
+- **Deployment**: Executable JAR / Docker / unRAID (Community Applications)
